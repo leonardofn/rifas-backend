@@ -41,7 +41,7 @@ app.use(healthRoutes);
 // Habilitar o uso das rotas
 app.use(routes);
 
-if (env.nodeEnv !== 'production') {
+if (!isProduction) {
   // Rotas de debug e desenvolvimento só são registradas em ambientes não-produtivos
   app.use(debugRoutes);
 }

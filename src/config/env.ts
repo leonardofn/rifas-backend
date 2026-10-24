@@ -26,11 +26,11 @@ function readStringEnv(value: string | undefined, defaultValue: string): string 
 export const env = {
   nodeEnv: readNodeEnv(process.env.NODE_ENV),
   port: readNumberEnv(process.env.PORT, AppConstants.DEFAULT_SERVER_PORT),
-  dbHost: process.env.DB_HOST ?? 'localhost',
+  dbHost: readStringEnv(process.env.DB_HOST, 'localhost'),
   dbPort: readNumberEnv(process.env.DB_PORT, AppConstants.DEFAULT_DB_PORT),
-  dbUser: process.env.DB_USER ?? 'postgres',
-  dbPassword: process.env.DB_PASSWORD ?? 'postgres',
-  dbName: process.env.DB_NAME ?? 'rifas_db',
+  dbUser: readStringEnv(process.env.DB_USER, 'postgres'),
+  dbPassword: readStringEnv(process.env.DB_PASSWORD, 'postgres'),
+  dbName: readStringEnv(process.env.DB_NAME, 'rifas_db'),
   jwtAccessSecret: readStringEnv(
     process.env.JWT_ACCESS_SECRET,
     'troque-este-segredo-em-producao-access-token'
